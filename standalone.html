@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altagama Barbershop | Reserva tu Cita Online</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              300: '#e7cf9e',
+              400: '#dcb873',
+              500: '#d4af37',
+              600: '#be952b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+            brand: ['Cinzel', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f5d77f 0%, #d4af37 40%, #aa8022 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #b8860b 100%);
+      color: #0a0a0a;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      box-shadow: 0 6px 30px rgba(212, 175, 55, 0.5);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a0a] text-zinc-100 min-h-screen font-sans antialiased selection:bg-gold-500/30 selection:text-gold-200">
+
+  <!-- Header -->
+  <header class="relative overflow-hidden pt-6 pb-12 px-4 border-b border-zinc-800/80 bg-gradient-to-b from-[#141417] via-[#0d0d0f] to-[#0a0a0a]">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-gold-500/30 text-xs font-medium text-gold-300 mb-6">
+        <span className="flex h-2 w-2 relative">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+        </span>
+        <span>Atención Hoy: Citas Disponibles</span>
+        <span class="text-zinc-600">•</span>
+        <span class="text-zinc-400">Lima, Perú</span>
+      </div>
+
+      <!-- AG Monogram Logo -->
+      <div class="flex justify-center mb-5">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-b from-[#222226] via-[#141416] to-[#09090a] p-[2px] shadow-2xl border border-gold-500/40 flex items-center justify-center">
+          <div class="w-full h-full rounded-[14px] bg-[#111113] flex flex-col items-center justify-center p-2">
+            <span class="text-xs text-gold-400">★ ★ ★</span>
+            <div class="font-brand font-black text-3xl sm:text-4xl tracking-tighter text-gold-gradient">AG</div>
+            <div class="text-[8px] uppercase tracking-[0.25em] font-semibold text-zinc-400">ALTAGAMA</div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase font-heading">
+        <span class="text-gold-gradient">Altagama</span> Barbershop
+      </h1>
+      <p class="mt-3 text-base sm:text-lg text-zinc-300 max-w-xl mx-auto">
+        Cortes de Alta Precisión & Estilo Impecable
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-300">
+        <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800">⭐ 4.9/5 (520+ Reseñas)</span>
+        <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800">✂️ Barberos Certificados</span>
+        <span class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800">⚡ Reserva Rápida WhatsApp</span>
+      </div>
+
+      <div class="mt-8">
+        <a href="#booking-form" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl btn-gold text-sm font-bold shadow-lg cursor-pointer">
+          <span>Reservar Cita Online</span>
+          <span>✂️</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Booking Application Container -->
+  <main id="booking-form" class="max-w-5xl mx-auto px-4 py-12">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-heading">
+        Agenda tu <span class="text-gold-gradient">Cita</span>
+      </h2>
+      <p class="text-zinc-400 text-sm mt-1">Completa los pasos y envía tu reserva directo a WhatsApp</p>
+    </div>
+
+    <!-- Interactive Form -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Steps Column -->
+      <div class="lg:col-span-8 space-y-8 bg-[#111114] p-6 sm:p-8 rounded-3xl border border-zinc-800 shadow-2xl">
+        
+        <!-- Step 1: Servicios -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-gold-500 text-black font-bold text-xs flex items-center justify-center">1</span>
+            <h3 class="text-lg font-bold text-white">Selecciona tu Servicio</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="services-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Step 2: Barbero -->
+        <div class="pt-6 border-t border-zinc-800/80">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-gold-500 text-black font-bold text-xs flex items-center justify-center">2</span>
+            <h3 class="text-lg font-bold text-white">Elige tu Barbero</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="barbers-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Step 3: Fecha y Hora -->
+        <div class="pt-6 border-t border-zinc-800/80">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-gold-500 text-black font-bold text-xs flex items-center justify-center">3</span>
+            <h3 class="text-lg font-bold text-white">Fecha y Horario</h3>
+          </div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-2">Selecciona el día:</label>
+          <div class="flex gap-2 overflow-x-auto pb-3" id="dates-container">
+            <!-- Rendered by JS -->
+          </div>
+
+          <label class="block text-xs font-semibold text-zinc-400 mt-4 mb-2">Selecciona la hora disponible:</label>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="hours-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Step 4: Datos -->
+        <div class="pt-6 border-t border-zinc-800/80">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-gold-500 text-black font-bold text-xs flex items-center justify-center">4</span>
+            <h3 class="text-lg font-bold text-white">Tus Datos de Contacto</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 uppercase mb-1">Nombre Completo *</label>
+              <input type="text" id="client-name" placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 uppercase mb-1">WhatsApp *</label>
+              <div class="flex">
+                <span class="px-3.5 py-3 bg-zinc-800 border border-zinc-700 text-zinc-300 rounded-l-xl text-xs font-bold flex items-center">🇵🇪 +51</span>
+                <input type="tel" id="client-phone" placeholder="913 258 486" class="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-r-xl text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500 text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 uppercase mb-1">Notas / Preferencias (opcional)</label>
+              <input type="text" id="client-notes" placeholder="Ej. Fade con navaja, toalla caliente" class="w-full px-4 py-2.5 bg-zinc-900 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500 text-sm">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Summary -->
+      <div class="lg:col-span-4 sticky top-6">
+        <div class="bg-[#151518] rounded-3xl p-6 border border-zinc-800 shadow-2xl">
+          <h3 class="text-base font-bold text-white mb-4 pb-3 border-b border-zinc-800 flex items-center justify-between">
+            <span>Resumen de Cita</span>
+            <span class="text-xs text-gold-400 font-normal">Altagama</span>
+          </h3>
+
+          <div class="space-y-3 text-xs text-zinc-300 mb-6">
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Servicio:</span>
+              <span id="sum-service" class="font-bold text-white text-right">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Barbero:</span>
+              <span id="sum-barber" class="font-bold text-white text-right">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Fecha:</span>
+              <span id="sum-date" class="font-bold text-white text-right">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Hora:</span>
+              <span id="sum-time" class="font-bold text-gold-400 text-right">-</span>
+            </div>
+            <div class="pt-3 border-t border-zinc-800 flex justify-between items-center text-sm">
+              <span class="font-bold text-zinc-400 uppercase">Total:</span>
+              <span id="sum-total" class="text-2xl font-black text-gold-400">S/. 0</span>
+            </div>
+          </div>
+
+          <button id="btn-submit" onclick="submitBooking()" class="w-full py-4 rounded-xl btn-gold text-sm font-extrabold shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+            <span>Reservar Cita por WhatsApp</span>
+            <span>📱</span>
+          </button>
+          
+          <p class="text-[11px] text-zinc-400 text-center mt-3">
+            WhatsApp Oficial: <strong>+51 913 258 486</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-[#070708] border-t border-zinc-800 text-zinc-400 py-8 text-center text-xs">
+    <p>© 2026 Altagama Barbershop. Todos los derechos reservados. Lima, Perú.</p>
+  </footer>
+
+  <script>
+    const BUSINESS_PHONE = "51913258486";
+    
+    const services = [
+      { id: "c1", name: "Corte Clásico", price: 25, duration: "35 min", desc: "Corte tradicional a tijera o máquina y lavado." },
+      { id: "c2", name: "Degradado / Fade Pro", price: 30, duration: "45 min", desc: "Fade con navaja y fijación mate." },
+      { id: "c3", name: "Perfilado de Barba", price: 20, duration: "30 min", desc: "Toalla caliente, perfilado navaja y bálsamo." },
+      { id: "c4", name: "Combo: Corte + Barba", price: 45, duration: "60 min", desc: "Corte completo + Barba ritual completa." }
+    ];
+
+    const barbers = [
+      { id: "b0", name: "Cualquier Barbero", role: "Más Rápido" },
+      { id: "b1", name: "César 'El Maestro'", role: "Master Barber (Fade)" },
+      { id: "b2", name: "Alexander 'Style'", role: "Especialista en Barba" }
+    ];
+
+    const hours = ["09:30 AM", "10:30 AM", "11:30 AM", "12:30 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", "08:00 PM"];
+
+    let selectedService = services[0];
+    let selectedBarber = barbers[0];
+    let selectedDate = null;
+    let selectedTime = hours[1];
+
+    function init() {
+      // Render Services
+      const servCont = document.getElementById('services-container');
+      servCont.innerHTML = services.map(s => `
+        <div onclick="selectService('${s.id}')" id="srv-${s.id}" class="p-4 rounded-xl border ${selectedService.id === s.id ? 'border-gold-500 bg-gold-500/10' : 'border-zinc-800 bg-zinc-900'} cursor-pointer hover:border-gold-500/50 transition">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-bold text-white text-sm">${s.name}</h4>
+              <span class="text-[11px] text-zinc-400">${s.duration}</span>
+            </div>
+            <span class="text-base font-black text-gold-400">S/. ${s.price}</span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-2">${s.desc}</p>
+        </div>
+      `).join('');
+
+      // Render Barbers
+      const barbCont = document.getElementById('barbers-container');
+      barbCont.innerHTML = barbers.map(b => `
+        <div onclick="selectBarber('${b.id}')" id="barb-${b.id}" class="p-3.5 rounded-xl border ${selectedBarber.id === b.id ? 'border-gold-500 bg-gold-500/10' : 'border-zinc-800 bg-zinc-900'} text-center cursor-pointer hover:border-gold-500/50 transition">
+          <div class="w-10 h-10 rounded-full bg-zinc-800 border border-gold-500/30 flex items-center justify-center mx-auto mb-2 text-gold-400 font-bold">💈</div>
+          <h4 class="font-bold text-white text-xs">${b.name}</h4>
+          <span class="text-[10px] text-zinc-400 block mt-0.5">${b.role}</span>
+        </div>
+      `).join('');
+
+      // Render Dates
+      const dateCont = document.getElementById('dates-container');
+      const today = new Date();
+      const dates = [];
+      const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date();
+        d.setDate(today.getDate() + i);
+        const dayLabel = i === 0 ? 'Hoy' : (i === 1 ? 'Mañana' : days[d.getDay()]);
+        const fullDate = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+        dates.push({ id: `d${i}`, label: dayLabel, num: d.getDate(), month: months[d.getMonth()], full: fullDate });
+      }
+      selectedDate = dates[0];
+
+      dateCont.innerHTML = dates.map(d => `
+        <button onclick="selectDate('${d.id}', '${d.full}')" id="date-${d.id}" class="flex-shrink-0 w-20 py-2.5 rounded-xl border ${selectedDate.id === d.id ? 'border-gold-500 bg-gold-500/15' : 'border-zinc-800 bg-zinc-900'} text-center">
+          <span class="text-[10px] font-bold text-gold-400 block">${d.label}</span>
+          <span class="text-lg font-black text-white block">${d.num}</span>
+          <span class="text-[10px] text-zinc-400 block uppercase">${d.month}</span>
+        </button>
+      `).join('');
+
+      // Render Hours
+      const hoursCont = document.getElementById('hours-container');
+      hoursCont.innerHTML = hours.map(h => `
+        <button onclick="selectTime('${h}')" id="hour-${h.replace(':', '').replace(' ', '')}" class="py-2 rounded-lg border text-xs font-semibold transition ${selectedTime === h ? 'border-gold-500 bg-gold-500 text-black font-bold' : 'border-zinc-800 bg-zinc-900 text-zinc-300'}">
+          ${h}
+        </button>
+      `).join('');
+
+      updateSummary();
+    }
+
+    function selectService(id) {
+      selectedService = services.find(s => s.id === id);
+      init();
+    }
+
+    function selectBarber(id) {
+      selectedBarber = barbers.find(b => b.id === id);
+      init();
+    }
+
+    function selectDate(id, full) {
+      selectedDate = { id, full };
+      init();
+    }
+
+    function selectTime(time) {
+      selectedTime = time;
+      init();
+    }
+
+    function updateSummary() {
+      document.getElementById('sum-service').innerText = selectedService.name;
+      document.getElementById('sum-barber').innerText = selectedBarber.name;
+      document.getElementById('sum-date').innerText = selectedDate ? selectedDate.full : '-';
+      document.getElementById('sum-time').innerText = selectedTime || '-';
+      document.getElementById('sum-total').innerText = `S/. ${selectedService.price}`;
+    }
+
+    function submitBooking() {
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const notes = document.getElementById('client-notes').value.trim() || 'Ninguna';
+
+      if (!name || name.length < 3) {
+        alert('Por favor escribe tu Nombre Completo.');
+        document.getElementById('client-name').focus();
+        return;
+      }
+      if (!phone || phone.length < 8) {
+        alert('Por favor ingresa tu número de WhatsApp válido.');
+        document.getElementById('client-phone').focus();
+        return;
+      }
+
+      const msg = `💈 *NUEVA RESERVA - ALTAGAMA BARBERSHOP* 💈
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 *Cliente:* ${name}
+📱 *WhatsApp:* +51 ${phone}
+✂️ *Servicio:* ${selectedService.name} (S/. ${selectedService.price})
+💈 *Barbero:* ${selectedBarber.name}
+📅 *Fecha:* ${selectedDate.full}
+⏰ *Hora:* ${selectedTime}
+💬 *Notas:* ${notes}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 *Total:* S/. ${selectedService.price}
+
+¡Hola Altagama Barbershop! Quiero confirmar mi reserva realizada desde la web oficial. 💈`;
+
+      const url = `https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
