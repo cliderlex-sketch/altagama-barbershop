@@ -14,7 +14,7 @@ export const SERVICES = [
   {
     id: "corte-clasico",
     name: "Corte Clásico Altagama",
-    price: 25,
+    price: 15,
     duration: "35 min",
     badge: "Tradicional",
     description: "Corte a tijera o máquina tradicional, perfilado de patillas y nuca, lavado capilar y peinado con pomada premium.",
@@ -23,7 +23,7 @@ export const SERVICES = [
   {
     id: "fade-pro",
     name: "Degradado / Fade Pro",
-    price: 30,
+    price: 20,
     duration: "45 min",
     badge: "Top Tendencia",
     description: "Low, Mid, High o Taper Fade con terminación en navaja 'Razor Finish', textura personalizada y fijación mate.",
@@ -71,34 +71,15 @@ export const SERVICES = [
 export const BARBERS = [
   {
     id: "cualquiera",
-    name: "Cualquier Profesional Disponible",
+    name: "ALTAGAMA",
     role: "Primer Barbero Libre",
     experience: "Asignación rápida",
     avatar: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=400&q=80",
     badge: "⚡ Más Rápido",
     rating: 5.0,
     specialty: "Todos los estilos"
-  },
-  {
-    id: "barbero-1",
-    name: "César 'El Maestro'",
-    role: "Master Barber",
-    experience: "7 años de experiencia",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    badge: "⭐ Especialista en Fade",
-    rating: 4.9,
-    specialty: "Degradados militares, Skin Fade, Taper y Diseños a navaja"
-  },
-  {
-    id: "barbero-2",
-    name: "Alexander 'Style'",
-    role: "Senior Barber & Stylist",
-    experience: "5 años de experiencia",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    badge: "🧔 Experto en Barba",
-    rating: 4.9,
-    specialty: "Perfilado de barba tradicional, tijera clásica y visagismo"
   }
+  
 ];
 
 export const TIME_SLOTS = [
