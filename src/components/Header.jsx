@@ -85,7 +85,7 @@ export default function Header({ onStartBooking }) {
             onClick={onStartBooking}
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl btn-gold text-sm sm:text-base font-bold shadow-gold-glow cursor-pointer transition-all transform hover:scale-105 active:scale-95"
           >
-            <span>Reservar Mi Cita Ahora</span>
+            <span>Agendar Cita Ahora</span>
             <span className="text-lg">✂️</span>
           </button>
         </div>
