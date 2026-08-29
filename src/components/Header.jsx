@@ -18,7 +18,7 @@ export default function Header({ onStartBooking }) {
           </span>
           <span>Atención Hoy: Citas Disponibles</span>
           <span className="text-zinc-600">•</span>
-          <span className="text-zinc-400">Lima, Perú</span>
+          <span className="text-zinc-400">Pucallpa, Perú</span>
         </div>
 
         {/* Brand Embossed Logo Badge */}
